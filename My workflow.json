@@ -1,0 +1,327 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "ai based advertisement generator",
+        "formDescription": "An AI-based Advertisement Generator that uses NLP and generative models to automatically create tailored ad content, including text, images, and videos. It streamlines ad production for various platforms, saving time and enhancing marketing efficiency.\n",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "name",
+              "placeholder": "enter your name"
+            },
+            {
+              "fieldLabel": "email",
+              "fieldType": "email",
+              "placeholder": "enter email"
+            },
+            {
+              "fieldLabel": "language",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "tamil"
+                  },
+                  {
+                    "option": "english"
+                  },
+                  {
+                    "option": "malayalam"
+                  },
+                  {
+                    "option": "hindi"
+                  },
+                  {
+                    "option": "german"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "brand"
+            },
+            {
+              "fieldLabel": "product"
+            },
+            {
+              "fieldLabel": "tone",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Professional"
+                  },
+                  {
+                    "option": "Conversational"
+                  },
+                  {
+                    "option": "humorous"
+                  },
+                  {
+                    "option": "premium"
+                  },
+                  {
+                    "option": "emotional"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -288,
+        -16
+      ],
+      "id": "f1a06493-eb1b-4beb-a2aa-5e0254d2847e",
+      "name": "On form submission",
+      "webhookId": "bb5a0c62-136b-4964-9275-c51ac7b52fd4"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "17SGP6_sJdKVhPoNixQS0DrREzhR7UlF1QzoiI_8PjRg",
+          "mode": "list",
+          "cachedResultName": "advertisement",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17SGP6_sJdKVhPoNixQS0DrREzhR7UlF1QzoiI_8PjRg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17SGP6_sJdKVhPoNixQS0DrREzhR7UlF1QzoiI_8PjRg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "brand",
+              "displayName": "brand",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "product",
+              "displayName": "product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tone",
+              "displayName": "tone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -32,
+        -16
+      ],
+      "id": "14a86c41-edeb-400f-9992-a510711fc6b2",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OFdVK2gJFC8REKjo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI Advertisement Generator agent. Follow these steps precisely:\n\nGenerate a high-quality advertisement copy using the following details:\n\nProduct Name:{{ $json.product }}\n\nBrand: {{ $json.brand }}\n\nTone: {{ $json.tone }}\n\nLanguage: English (initial draft)\n\nTranslate the generated ad copy into the following language:{{ $json.language }} .\n\nEmail the final translated ad copy to this address: {{ $json.email }}.\n\nSubject: \"Generated Advertisement for {{ $json.product }} – {{ $json.language }}Version\"\n\nBody: Include translated versions of the ad.\n\nBe creative but keep the brand voice consistent with the tone. Ensure the translation maintains the persuasive impact of the original.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        176,
+        -16
+      ],
+      "id": "eea137c9-891c-47c8-a325-eb658de3f9bd",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        48,
+        192
+      ],
+      "id": "5e5fba51-0639-4fcd-b4c3-a9c40eca7dfd",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hVtzAgKwzbAgXPMn",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.email }}",
+        "subject": "your advertisement!",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        528,
+        -16
+      ],
+      "id": "00a1fa9d-4ec7-429c-9a7a-fc6f4e9709d3",
+      "name": "Send a message",
+      "webhookId": "6c4bc882-38eb-4ad0-8342-43b4adcc0f2c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CtaYoXFErM7j39E8",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "502bc5bd-25f1-4a34-b730-48784b0e1b24",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f5d8a6799a5702e311d202f2ae6479f77dd475dd871b362c6fa56e7608bb5ac0"
+  },
+  "id": "ABh9MlZAe6x4ymEs",
+  "tags": []
+}
